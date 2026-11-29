@@ -1,3 +1,21 @@
+npm init -y
+npm install express cors dotenv pg typescript
+npx tsc --init
+npm install -D type/node
+npm i --save -dev type/express
+npm i --save -dev type/cors
+
+Create Folder in the name of the project like : express
+Create and fle in the name of server : server.ts
+Install type of express : npm i --save-dev @types/express
+Install npx package : npm i tsx
+Change the script file
+"scripts": {
+"dev": "tsx watch ./src/server.ts",
+"test": "echo \"Error: no test specified\" && exit 1"
+},
+Now run the server using express : npm run dev
+
 ## 7-2: Understanding the express Request and Response
 
 // import express module from express
