@@ -3,6 +3,7 @@ import jwt, { type JwtPayload } from "jsonwebtoken";
 import config from "../config";
 import { pool } from "../db";
 import { userService } from "../modules/users/user.service";
+import { DefaultDeserializer } from "node:v8";
 
 const auth = async (req: Request, res: Response, next: NextFunction) => {
   // console.log("This is protected route");
@@ -45,6 +46,9 @@ const auth = async (req: Request, res: Response, next: NextFunction) => {
       message: "forbidden!!",
     });
   }
+
+  req.user = decode;
+  console.log(req);
 
   next();
 };
