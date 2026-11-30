@@ -3,6 +3,7 @@ import { pool } from "../../db";
 import { userController } from "../users/user.controller";
 import jwt from "jsonwebtoken";
 import { access } from "fs";
+import config from "../../config";
 
 const loginUserIntoDB = async (payLoad: {
   email: string;
@@ -42,7 +43,9 @@ const loginUserIntoDB = async (payLoad: {
     name: user.rows[0].name,
     email: user.rows[0].email,
   };
-  const accessToken = jwt.sign(jwtPayload, "asdfg", { expiresIn: "1d" });
+  const accessToken = jwt.sign(jwtPayload, config.jwt_secret as string, {
+    expiresIn: "1d",
+  });
   return { accessToken, user: user.rows[0] };
 };
 
