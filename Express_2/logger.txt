@@ -24,3 +24,57 @@
  Method : GET | URL : / | Time :1795957729308
 
  Method : GET | URL : / | Time :1795957754623
+
+ Method : GET | URL : /api/v1/profiles | Time :1795958494818
+
+ Method : GET | URL : /api/v1/profile | Time :1795958503629
+
+ Method : GET | URL : /api/v1/users | Time :1795962248980
+
+ Method : GET | URL : /api/v1/users | Time :1795962251919
+
+ Method : GET | URL : /api/v1/users | Time :1795962253184
+
+ Method : GET | URL : /api/v1/users | Time :1795962431267
+
+ Method : GET | URL : /api/v1/users | Time :1795962464048
+
+ Method : GET | URL : /api/v1/users | Time :1795962479346
+
+ Method : GET | URL : /api/v1/users | Time :1795962538109
+
+ Method : GET | URL : /api/v1/users/profiles | Time :1795962546994
+
+ Method : GET | URL : /api/v1/users/ | Time :1795962566401
+
+ Method : GET | URL : /api/v1/users/ | Time :1795968631810
+
+ Method : GET | URL : /product/6 | Time :1796006342197
+
+ Method : GET | URL : /product | Time :1796006352964
+
+ Method : GET | URL : /user | Time :1796006355784
+
+ Method : GET | URL : / | Time :1796006363017
+
+ Method : GET | URL : /favicon.ico | Time :1796006363469
+
+ Method : GET | URL : / | Time :1796006620876
+
+ Method : POST | URL : /api/v1/auth/login | Time :1796006675401
+
+ Method : GET | URL : /api/v1/users | Time :1796006800252
+
+ Method : GET | URL : /api/v1/users | Time :1796006842490
+
+ Method : GET | URL : /api/v1/users | Time :1796006904830
+
+ Method : GET | URL : /api/v1/users | Time :1796007085471
+
+ Method : GET | URL : /api/v1/users | Time :1796007089956
+
+ Method : GET | URL : /api/v1/users | Time :1796007106402
+
+ Method : GET | URL : / | Time :1796007120799
+
+ Method : GET | URL : /api/v1/users | Time :1796007143013
