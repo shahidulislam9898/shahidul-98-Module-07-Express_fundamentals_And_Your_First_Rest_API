@@ -49,8 +49,18 @@ const auth = (...roles: any) => {
       });
     }
 
+    //roles = ["admin", "agent", "user"]
+    // user.role = "admin"
+
+    // if (roles.length && !roles.includes(user.rows[0].role)) {
+    //   res.status(401).json({
+    //     success: false,
+    //     message: "Unauthorized access!!!",
+    //   });
+    // }
+
     req.user = decode;
-    console.log(req);
+    // console.log(req);
 
     next();
   };
