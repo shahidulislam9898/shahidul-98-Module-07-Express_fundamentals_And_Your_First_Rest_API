@@ -1,8 +1,8 @@
 import express, { Application, Request, Response } from "express";
 
 const app: Application = express(); // express app instance server is called on this instance app
-const port = 3000;
 import Pool from "pg"; // import pg module for PostgreSQL database connection
+import config from "./config";
 
 // Middleware to show requested data from client or postman in console
 app.use(express.json()); // middleware to parse incoming JSON requests
@@ -10,8 +10,7 @@ app.use(express.urlencoded({ extended: true })); // middleware to parse incoming
 app.use(express.text()); // middleware to parse incoming text requests
 
 const pool = new Pool.Pool({
-  connectionString:
-    "postgresql://neondb_owner:npg_Uvd7yt4PoTkK@ep-damp-salad-bi516a0p.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=false&channel_binding=require",
+  connectionString: config.ConnectionString,
 });
 // console.log("pool:", pool);
 
@@ -206,6 +205,8 @@ app.delete("/api/v1/users/:id", async (req: Request, res: Response) => {
   }
 });
 
-app.listen(port, () => {
-  console.log(`Welcome! Express Server is running on http://localhost:${port}`);
+app.listen(config.port, () => {
+  console.log(
+    `Welcome! Express Server is running on http://localhost:${config.port}`,
+  );
 });
