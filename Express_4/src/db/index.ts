@@ -10,12 +10,13 @@ export const initDBExpress_04 = async () => {
     await pool.query(`
       CREATE TABLE IF NOT EXISTS users (
         id SERIAL PRIMARY KEY, 
+
         name VARCHAR (255),
         email VARCHAR (255) NOT NULL UNIQUE,
         password VARCHAR (255) NOT NULL, 
         age INT, 
+
         roll VARCHAR(20) DEFAULT 'user', 
-        
         is_active BOOLEAN DEFAULT true, 
         created_at TIMESTAMP DEFAULT NOW(),
         updated_at TIMESTAMP DEFAULT NOW())
