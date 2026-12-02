@@ -15,9 +15,9 @@ const createUser = async (payLoad: ICreateUser) => {
     `
       INSERT INTO users (name, email, password, age)
       VALUES($1, $2, $3, $4)
-      RETURNING *
+      RETURNING id, name, email, age, roll, is_active, created_at, updated_at
     `,
-    [name ?? null, email ?? null, password, age ?? null],
+    [name ?? null, email ?? null, hash_password, age ?? null],
   );
   return result.rows[0];
 };

@@ -6,11 +6,13 @@ import { request } from "http";
 const createUser = async (req: Request, res: Response) => {
   try {
     const result = await userService.createUserIntoDB(req.body);
+
     return res.status(200).json({
       success: true,
       message: "User Create Susscessfully_Express_4!!",
-      data: result.rows,
+      data: result,
     });
+    console.log(result);
   } catch (error: any) {
     return res.status(500).json({
       success: false,
