@@ -1,5 +1,22 @@
 ### typescript express server project setup squeence
 
+## 0. Folder Structure:
+
+      node_modules
+      src
+            config
+                  index.ts
+            db
+                  index.ts
+            app.ts
+            server.ts
+      .env
+      .gitignore
+      package-lock.json
+      package.json
+      README.MD
+      tsconfig.json
+
 ## 1. To get file
 
       package.json
@@ -115,13 +132,13 @@ export default config;
       }
       };
 
-main();
+      main();
 
 ## 9. Run the project : npm run dev
 
-> express_4@1.0.0 dev
-> tsx watch src/server.ts
+      > express_4@1.0.0 dev
+      > tsx watch src/server.ts
 
-◇ injected env (4) from .env
-Database server is connected on: 2026-12-02T11:22:16.388Z
-Server is running on port: 5000
+      ◇ injected env (4) from .env
+      Database server is connected on: 2026-12-02T11:22:16.388Z
+      Server is running on port: 5000
