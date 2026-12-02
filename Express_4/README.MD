@@ -142,3 +142,95 @@ export default config;
       ◇ injected env (4) from .env
       Database server is connected on: 2026-12-02T11:22:16.388Z
       Server is running on port: 5000
+
+## 10. Run the serve on browser: through root url using get method
+
+      import express, { type Application, Request, Response } from "express";
+
+      const app: Application = express();
+
+      //create root route for browser
+      app.get("/", (req: Request, res: Response) => {
+      res.send("Express server is running on browser");
+      });
+
+      export default app;
+
+## 11. Create user interface : user.interface.ts
+
+      // user information
+      export interface IUser {
+      id: string;
+      name: string | null;
+      email: string;
+      password: string;
+      age?: number | null;
+      roll?: string;
+      is_active: boolean;
+      created_at: Date;
+      updated_at: Date;
+      }
+
+      // Data received form client: to create an user
+      export interface ICreateUser {
+      name: string;
+      email: string;
+      password: string;
+      age?: number;
+      }
+
+## 12. Create database table and connect the database again with neon db web form
+
+      ## Step 01 : db>index.ts
+
+      import { Pool } from "pg";
+      import config from "../config/index";
+
+      export const pool = new Pool({
+      connectionString: config.ConnectionString,
+      });
+
+      export const initDBExpress_04 = async () => {
+            try
+            {
+                  await pool.query(`
+                  CREATE TABLE IF NOT EXISTS users (
+                        id SERIAL PRIMARY KEY,
+                        name VARCHAR (255),
+                        email VARCHAR (255) NOT NULL UNIQUE,
+                        password VARCHAR (255) NOT NULL,
+                        age INT,
+                        roll VARCHAR(20) DEFAULT 'user',
+                        is_active BOOLEAN DEFAULT true,
+                        created_at TIMESTAMP DEFAULT NOW(),
+                        updated_at TIMESTAMP DEFAULT NOW())
+                  `);
+                  const time = await pool.query("SELECT NOW()");
+                  console.log("Database server is connected on:", time.rows[0].now);
+            }
+            catch (error: any)
+            {
+                  console.log(error);
+            }
+      };
+
+      ## Step 02 : src>server.ts
+
+      import app from "./app";
+      import config from "./config";
+      import { initDBExpress_04, pool } from "./db";
+
+      const main = async () => {
+            try {
+                  //* initialized the database and connection with neon db
+                  initDBExpress_04();
+
+                  //* listen the app on console
+                  app.listen(config.port, () => {
+                        console.log(`Server is running on port: ${config.port}`);
+                  });
+            } catch (error: any) {
+                  console.log("Failed connect database server!!", error);
+            }
+      };
+      main();
