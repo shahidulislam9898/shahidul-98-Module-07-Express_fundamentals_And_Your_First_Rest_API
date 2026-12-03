@@ -37,9 +37,29 @@ const getSingleUserFromDB = async (id: string) => {
   );
   return result;
 };
+
+//* 04. update user into db
+const updateUserFromDB = async (payLoad: any, id: string) => {
+  const { name, password, age, is_active } = payLoad;
+  const result = await pool.query(
+    `
+    UPDATE users
+    SET
+      name= COALESCE ($1, name),
+      password = COALESCE ($2, password),
+      age = COALESCE ($3, age),
+      is_active = COALESCE ($4, is_active)
+
+    WHERE ID = $5  RETURNING *
+    `,
+    [name ?? null, password ?? null, age ?? null, is_active ?? null, id],
+  );
+  return result;
+};
 //* export all user service to controller
 export const userService = {
   createUserIntoDB,
   getAllUserFromDB,
   getSingleUserFromDB,
+  updateUserFromDB,
 };
