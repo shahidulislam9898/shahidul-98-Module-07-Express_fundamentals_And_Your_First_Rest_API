@@ -50,7 +50,7 @@ const getSingleUser = async (req: Request, res: Response) => {
 
     // console.log(result);
     if (result.rowCount === 0) {
-      res.status(404).json({
+      return res.status(404).json({
         success: false,
         message: "User Not found",
       });

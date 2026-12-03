@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { userService } from "./user.service";
+import { pool } from "../../db";
 
 //* 01. create user for
 const createUser = async (req: Request, res: Response) => {
@@ -19,7 +20,7 @@ const createUser = async (req: Request, res: Response) => {
   }
 };
 
-//* 02. to get all user from db
+//* 02. get all user from db
 const getAllUsers = async (req: Request, res: Response) => {
   try {
     const result = await userService.getAllUserFromDB();
@@ -37,8 +38,36 @@ const getAllUsers = async (req: Request, res: Response) => {
   }
 };
 
+//* 03 get single user
+const getSingleUser = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const result = await userService.getSingleUserFromDB(id as string);
+
+    // check if the user is exist
+    if (result.rowCount === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "user not found",
+      });
+    }
+    return res.status(200).json({
+      success: true,
+      message: "user retrived successfylly express_5 !!",
+      data: result.rows[0],
+    });
+  } catch (error: any) {
+    return res.status(500).json({
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+
 //* export all user controller to routes
 export const userController = {
   createUser,
   getAllUsers,
+  getSingleUser,
 };

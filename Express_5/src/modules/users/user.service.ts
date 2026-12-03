@@ -20,14 +20,26 @@ const createUserIntoDB = async (payLoad: IUser) => {
   return result;
 };
 
-//* 02. to get all users from DB
+//* 02. get all users from db
 const getAllUserFromDB = async () => {
   const result = await pool.query(`SELECT * FROM users`);
   return result;
 };
 
+//* 03. get single user from db
+const getSingleUserFromDB = async (id: string) => {
+  const result = await pool.query(
+    `
+      SELECT * FROM users
+      WHERE id = $1
+     `,
+    [id],
+  );
+  return result;
+};
 //* export all user service to controller
 export const userService = {
   createUserIntoDB,
   getAllUserFromDB,
+  getSingleUserFromDB,
 };
