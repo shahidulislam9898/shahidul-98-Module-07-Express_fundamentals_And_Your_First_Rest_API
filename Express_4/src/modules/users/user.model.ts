@@ -28,7 +28,7 @@ const getAllUsers = async () => {
   return result.rows;
 };
 
-//* Get Single User
+//* 03. Get Single User
 const getSingleUser = async (id: string) => {
   const result = await pool.query(
     `
@@ -39,6 +39,8 @@ const getSingleUser = async (id: string) => {
   );
   return result;
 };
+
+//* 04. Update Single User
 
 export const userModel = {
   createUser,

@@ -63,6 +63,7 @@ const updateUserFromDB = async (payLoad: any, id: string) => {
   return result;
 };
 
+// delete user
 const deleteUserFromDB = async (payLoad: any, id: string) => {
   const result = await pool.query(
     `

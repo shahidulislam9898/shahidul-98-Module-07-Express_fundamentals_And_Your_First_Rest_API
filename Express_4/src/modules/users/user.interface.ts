@@ -18,3 +18,11 @@ export interface ICreateUser {
   password: string;
   age?: number;
 }
+
+// Data received for updating a user
+// export interface IUpadeUser {
+//   name?: string;
+//   age?: number;
+//   password?: string;
+//   is_active?: boolean;
+// }

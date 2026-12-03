@@ -69,6 +69,8 @@ const getSingleUser = async (req: Request, res: Response) => {
   }
 };
 
+//* Update user
+
 export const userController = {
   createUser,
   getAllUsers,

@@ -1,4 +1,4 @@
-import { ICreateUser } from "./user.interface";
+import { ICreateUser, IUpadeUser } from "./user.interface";
 import { userModel } from "./user.model";
 
 //* 01 Create user into db/database
@@ -23,6 +23,8 @@ const getAllUsersFromDB = async () => {
 const getSingleUserFromDB = async (id: string) => {
   return await userModel.getSingleUser(id as string);
 };
+
+//* 04. Update User
 
 export const userService = {
   createUserIntoDB,
