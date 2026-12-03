@@ -23,7 +23,7 @@ const createUserIntoDB = async (payLoad: IUser) => {
   return result;
 };
 
-//To get all users from db
+//* 02. To get all users from db
 const getAllUsersFromDB = async () => {
   const result = await pool.query(`
      SELECT * FROM users 
@@ -31,7 +31,7 @@ const getAllUsersFromDB = async () => {
   return result;
 };
 
-// to get single user from db
+//* 03.  to get single user from db
 const getSingleUserFromDB = async (id: string) => {
   const result = await pool.query(
     `

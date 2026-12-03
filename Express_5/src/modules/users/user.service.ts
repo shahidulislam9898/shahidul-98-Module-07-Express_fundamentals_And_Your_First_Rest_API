@@ -3,7 +3,7 @@ import { pool } from "../../db";
 import { IUser } from "./user.interface";
 import bcrypt from "bcrypt";
 
-//* 01 Crate User
+//* 01 crate user
 const createUserIntoDB = async (payLoad: IUser) => {
   const { name, email, password, age, role } = payLoad;
   const hash_password = await bcrypt.hash(password, 10);
@@ -13,7 +13,6 @@ const createUserIntoDB = async (payLoad: IUser) => {
       INSERT INTO users (name, email, password, age, role)
       VALUES($1,$2,$3,$4,COALESCE($5, 'user')) 
       RETURNING id, name, email, age, role, is_active, create_at, updated_at
-    
     `,
     [name, email, hash_password, age, role],
   );
@@ -21,6 +20,14 @@ const createUserIntoDB = async (payLoad: IUser) => {
   return result;
 };
 
+//* 02. to get all users from DB
+const getAllUserFromDB = async () => {
+  const result = await pool.query(`SELECT * FROM users`);
+  return result;
+};
+
+//* export all user service to controller
 export const userService = {
   createUserIntoDB,
+  getAllUserFromDB,
 };

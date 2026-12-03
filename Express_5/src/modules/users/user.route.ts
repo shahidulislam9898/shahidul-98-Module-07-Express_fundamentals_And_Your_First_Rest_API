@@ -3,7 +3,9 @@ import { userController } from "./user.controller";
 
 const router = Router();
 
+//* export all user api to app.ts
 // api/v1/users
 router.post("/", userController.createUser);
+router.get("/", userController.getAllUsers);
 
 export const userRouter = router;
