@@ -32,10 +32,7 @@ export const initDBExpress_5 = async () => {
           gender VARCHAR (15),
           created_at TIMESTAMP DEFAULT NOW(),
           updated_at TIMESTAMP DEFAULT NOW()
-
-        )
-      
-      
+        )      
       `);
   } catch (error: any) {
     console.log("Failed to connected catabase!! ", error);
