@@ -1,6 +1,5 @@
 import { Pool } from "pg";
 import config from "../config";
-import app from "../app";
 
 export const pool = new Pool({
   connectionString: config.ConnetionString,
@@ -21,6 +20,22 @@ export const initDBExpress_5 = async () => {
         create_at TIMESTAMP DEFAULT NOW(),
         updated_at TIMESTAMP DEFAULT NOW()
       )
+      `);
+
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS profile(
+          id SERIAL PRIMARY KEY,
+          user_id INT UNIQUE REFERENCES users(id) ON DELETE CASCADE ,
+          bio TEXT, 
+          address TEXT, 
+          phone VARCHAR(15),
+          gender VARCHAR (15),
+          created_at TIMESTAMP DEFAULT NOW(),
+          updated_at TIMESTAMP DEFAULT NOW()
+
+        )
+      
+      
       `);
   } catch (error: any) {
     console.log("Failed to connected catabase!! ", error);

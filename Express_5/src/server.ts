@@ -10,6 +10,7 @@ const main = async () => {
     //* Lister the app on console
     const time = await pool.query("SELECT NOW()");
     console.log("Database Connected at:", time.rows[0].now);
+
     app.listen(config.port, () => {
       console.log(`Server is connected at port no: ${config.port}`);
     });

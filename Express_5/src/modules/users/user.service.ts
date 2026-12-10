@@ -1,4 +1,3 @@
-import { Agent } from "http";
 import { pool } from "../../db";
 import { IUser } from "./user.interface";
 import bcrypt from "bcrypt";
