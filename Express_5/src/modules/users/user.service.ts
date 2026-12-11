@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { pool } from "../../db";
 import { IUser } from "./user.interface";
 import bcrypt from "bcrypt";
@@ -11,17 +12,19 @@ const createUserIntoDB = async (payLoad: IUser) => {
     `
       INSERT INTO users (name, email, password, age, role)
       VALUES($1,$2,$3,$4,COALESCE($5, 'user')) 
-      RETURNING id, name, email, age, role, is_active, create_at, updated_at
+      RETURNING *
     `,
     [name, email, hash_password, age, role],
   );
   // console.log(result);
+  delete result.rows[0].password;
   return result;
 };
 
 //* 02. get all users from db
 const getAllUserFromDB = async () => {
   const result = await pool.query(`SELECT * FROM users`);
+  // delete result.rows[0].password;
   return result;
 };
 
@@ -34,6 +37,7 @@ const getSingleUserFromDB = async (id: string) => {
      `,
     [id],
   );
+  // delete result.rows[0].password;
   return result;
 };
 
