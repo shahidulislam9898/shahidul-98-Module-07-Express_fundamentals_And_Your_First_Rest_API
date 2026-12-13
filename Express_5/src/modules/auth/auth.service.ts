@@ -34,7 +34,7 @@ const loginUserIntoDB = async (payload: {
 
   // 03. check the user status
   if (!user.rows[0].is_active) {
-    throw new Error("Access denied !! for status !! under express_5!!");
+    throw new Error("Access denied !! for status !! under express_5!!!");
   }
 
   // 04. if pass all then generate token
