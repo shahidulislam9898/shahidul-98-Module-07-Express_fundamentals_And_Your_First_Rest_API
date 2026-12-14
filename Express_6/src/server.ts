@@ -9,11 +9,11 @@ const main = async () => {
 
     // Listen the app on console as on: for showing date and time
     const time = await pool.query("SELECT NOW()");
-    console.log("Databse Connected at:", time.rows[0].now);
+    console.log("Databse Connected at: ", time.rows[0].now);
 
     // Listen the app on console as on: for showing port
     app.listen(config.port, () => {
-      console.log("server in running on port", config.port);
+      console.log("server in listening on port: ", config.port);
     });
   } catch (error: any) {
     console.log("failed to connect with database", error);

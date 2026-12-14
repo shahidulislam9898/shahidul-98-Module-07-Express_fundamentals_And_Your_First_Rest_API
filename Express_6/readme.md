@@ -43,4 +43,4 @@ jwt_secret: process.env.JWT_SECRET,
 
 export default config;
 
-## 07. sec>db>inde.ts
+## 07. sec>db>index.ts
