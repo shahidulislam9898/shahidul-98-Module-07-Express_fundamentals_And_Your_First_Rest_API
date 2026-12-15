@@ -20,7 +20,7 @@ const createUser = async (req: Request, res: Response) => {
   }
 };
 
-//* 02 get all user using neon database under express_6
+//* 02 get all user using neon database under express_6 without password
 const getAllUsers = async (req: Request, res: Response) => {
   try {
     const result = await userService.getAlluserFromDB();
