@@ -38,7 +38,37 @@ const getAllUsers = async (req: Request, res: Response) => {
   }
 };
 
+//* get single user using neon database  under express_6 without password
+const getSingleUser = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const result = await userService.getSingleUserFromDB(id as string);
+
+    // checking if ther user is exist or not
+    if (result.rowCount === 0) {
+      res.status(404).json({
+        success: false,
+        message: "user not found under express_06",
+      });
+    }
+
+    //Data fetching response status
+    res.status(200).json({
+      success: true,
+      message: "successfully fetching single user from neon db under express_6",
+      data: result.rows[0],
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+
 export const userController = {
   createUser,
   getAllUsers,
+  getSingleUser,
 };

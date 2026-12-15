@@ -20,7 +20,7 @@ const createUserIntoDB = async (payload: IUser) => {
   return result;
 };
 
-//*/ 01 get all user data for showing from a database neon database
+//* 02 get all user data for showing from a database neon database
 const getAlluserFromDB = async () => {
   const result = await pool.query(`
     SELECT * FROM users    
@@ -28,11 +28,25 @@ const getAlluserFromDB = async () => {
 
   //fetching data without password
   const usersWithoutPassword = result.rows.map(({ password, ...user }) => user);
-
   return usersWithoutPassword;
+};
+
+//* 03. get single user for showing from neor database under express_6
+const getSingleUserFromDB = async (id: string) => {
+  const result = await pool.query(
+    `
+    SELECT * FROM users
+    WHERE id = $1
+    `,
+    [id],
+  );
+  //fetching data without password that means deleting data in showing data
+  // delete result.rows[0].password;
+  return result;
 };
 
 export const userService = {
   createUserIntoDB,
   getAlluserFromDB,
+  getSingleUserFromDB,
 };
