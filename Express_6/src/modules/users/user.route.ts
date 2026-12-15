@@ -5,5 +5,6 @@ const router = Router();
 
 //*  export all api to app.ts
 router.post("/", userController.createUser);
+router.get("/", userController.getAllUsers);
 
 export const userRouter = router;

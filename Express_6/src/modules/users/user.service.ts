@@ -2,7 +2,7 @@ import { pool } from "../../db";
 import { IUser } from "./user.interface";
 import bcrypt from "bcrypt";
 
-//* 01 creating user for inserting data into database
+//*/ 01 creating user for inserting data into database
 const createUserIntoDB = async (payload: IUser) => {
   const { name, email, password, age, role } = payload;
 
@@ -20,6 +20,19 @@ const createUserIntoDB = async (payload: IUser) => {
   return result;
 };
 
+//*/ 01 get all user data for showing from a database neon database
+const getAlluserFromDB = async () => {
+  const result = await pool.query(`
+    SELECT * FROM users    
+    `);
+
+  //fetching data without password
+  const usersWithoutPassword = result.rows.map(({ password, ...user }) => user);
+
+  return usersWithoutPassword;
+};
+
 export const userService = {
   createUserIntoDB,
+  getAlluserFromDB,
 };
