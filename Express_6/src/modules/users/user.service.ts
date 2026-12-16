@@ -63,9 +63,24 @@ const updateUserFromDB = async (payload: any, id: string) => {
   );
   return result;
 };
+
+//* 05 delete single user under express_6 using neon db
+const deleteUserFromDB = async (payload: any, id: string) => {
+  const result = await pool.query(
+    `
+      DELETE FROM users
+      WHERE id = $1  
+      `,
+    [id],
+  );
+  return result;
+};
+
+//* Exprt to controller
 export const userService = {
   createUserIntoDB,
   getAlluserFromDB,
   getSingleUserFromDB,
   updateUserFromDB,
+  deleteUserFromDB,
 };

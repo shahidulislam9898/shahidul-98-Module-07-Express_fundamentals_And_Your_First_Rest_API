@@ -95,9 +95,39 @@ const updateUser = async (req: Request, res: Response) => {
   }
 };
 
+//* 05 delete single user from db under express_6
+const deleteUser = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  const result = await userService.deleteUserFromDB(req.body, id as string);
+
+  //*checking response status for deleting is data exist or not
+  if (result.rowCount === 0) {
+    res.status(404).json({
+      success: false,
+      message: "user not found for deliting under express_6",
+    });
+  }
+
+  //*Data fetching response status for deleting
+  res.status(200).json({
+    success: true,
+    message: "delete user successfully under express_6",
+    data: result.rows[0],
+  });
+  try {
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+//* Export to router
 export const userController = {
   createUser,
   getAllUsers,
   getSingleUser,
   updateUser,
+  deleteUser,
 };
