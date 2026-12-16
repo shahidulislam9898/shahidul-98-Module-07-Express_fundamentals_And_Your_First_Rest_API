@@ -1,8 +1,7 @@
 import { Request, Response } from "express";
 import { userService } from "./user.service";
-import { pool } from "../../db";
 
-//* 01. create user for
+//* 01. create user under express_5
 const createUser = async (req: Request, res: Response) => {
   try {
     const result = await userService.createUserIntoDB(req.body);
@@ -51,6 +50,7 @@ const getSingleUser = async (req: Request, res: Response) => {
         message: "user not found",
       });
     }
+    //Data fetching response status
     return res.status(200).json({
       success: true,
       message: "user retrived successfylly express_5 !!",

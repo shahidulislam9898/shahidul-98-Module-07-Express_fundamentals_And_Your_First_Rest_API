@@ -3,7 +3,7 @@ import { pool } from "../../db";
 import { IUser } from "./user.interface";
 import bcrypt from "bcrypt";
 
-//* 01 crate user
+//* 01 crate user for inserteing data into database
 const createUserIntoDB = async (payLoad: IUser) => {
   const { name, email, password, age, role } = payLoad;
   const hash_password = await bcrypt.hash(password, 10);

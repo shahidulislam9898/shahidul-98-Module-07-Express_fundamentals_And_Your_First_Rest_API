@@ -1,3 +1,4 @@
+import { isNamedExportBindings } from "typescript/unstable/ast";
 import { pool } from "../../db";
 import { IUser } from "./user.interface";
 import bcrypt from "bcrypt";
@@ -31,7 +32,7 @@ const getAlluserFromDB = async () => {
   return usersWithoutPassword;
 };
 
-//* 03. get single user for showing from neor database under express_6
+//* 03. get single user for showing from neon database under express_6
 const getSingleUserFromDB = async (id: string) => {
   const result = await pool.query(
     `
@@ -45,8 +46,26 @@ const getSingleUserFromDB = async (id: string) => {
   return result;
 };
 
+//* 04. update user into dg under express_6
+const updateUserFromDB = async (payload: any, id: string) => {
+  const { name, password, age, is_active } = payload;
+  const result = await pool.query(
+    `
+    UPDATE users
+    SET
+      name = COALESCE($1, name),
+      password = COALESCE($2, password),
+      age = COALESCE($3, age),
+      is_active = COALESCE($4, is_active)
+    WHERE id = $5 RETURNING * 
+    `,
+    [name ?? null, password ?? null, age ?? null, is_active ?? null, id],
+  );
+  return result;
+};
 export const userService = {
   createUserIntoDB,
   getAlluserFromDB,
   getSingleUserFromDB,
+  updateUserFromDB,
 };

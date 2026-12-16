@@ -38,7 +38,7 @@ const getAllUsers = async (req: Request, res: Response) => {
   }
 };
 
-//* get single user using neon database  under express_6 without password
+//* 03. get single user using neon database  under express_6 without password
 const getSingleUser = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
@@ -67,8 +67,37 @@ const getSingleUser = async (req: Request, res: Response) => {
   }
 };
 
+//* 04. update user using neondb database under express_6
+const updateUser = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const result = await userService.updateUserFromDB(req.body, id as string);
+
+    //checking if data is exist for updating
+    if (result.rowCount === 0) {
+      res.status(404).json({
+        success: false,
+        message: "user not found for updating under express_6",
+      });
+    }
+    //Data updating response status
+    res.status(201).json({
+      successs: true,
+      message: "updating data successfully under exress_6!!",
+      data: result.rows[0],
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+
 export const userController = {
   createUser,
   getAllUsers,
   getSingleUser,
+  updateUser,
 };
