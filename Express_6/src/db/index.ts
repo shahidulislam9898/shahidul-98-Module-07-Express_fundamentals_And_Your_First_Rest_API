@@ -8,6 +8,7 @@ export const pool = new Pool({
 
 export const initDBExpress_6 = async () => {
   try {
+    //* create users table
     await pool.query(
       `
             CREATE TABLE IF NOT EXISTS users(
@@ -23,6 +24,23 @@ export const initDBExpress_6 = async () => {
             )
             `,
     );
+
+    //* create profile table
+    await pool.query(
+      `
+      CREATE TABLE IF NOT EXISTS profile(
+        id SERIAL PRIMARY KEY, 
+        user_id INT UNIQUE REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+        bio TEXT, 
+        address TEXT, 
+        phone VARCHAR(15),
+        gender VARCHAR(15),
+        created_at TIMESTAMP DEFAULT NOW(),
+        updated_at TIMESTAMP DEFAULT NOW()      
+      )
+      `,
+    );
+    console.log("table created cussessfylly in database");
   } catch (error: any) {
     console.log("failed to create table within database", error);
   }

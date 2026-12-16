@@ -1,7 +1,6 @@
-import { toNamespacedPath } from "node:path";
 import { pool } from "../../db";
-import { native } from "pg";
 
+//* 01 Create profile database using neon db under express_5
 const createProfileIntoDB = async (payload: any) => {
   const { user_id, bio, address, phone, gender } = payload;
 
@@ -11,10 +10,11 @@ const createProfileIntoDB = async (payload: any) => {
       `,
     [user_id],
   );
+  //* checking if the user in exist
   if (user.rowCount === 0) {
     throw new Error("User not exist in the database!!!");
   }
-
+  //* creating profile under
   const result = await pool.query(
     ` 
       INSERT INTO profile(user_id, bio, address, phone, gender)
