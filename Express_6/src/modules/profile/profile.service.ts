@@ -1,6 +1,6 @@
 import { pool } from "../../db";
 
-//* 01 Create profile database using neon db under express_5
+//* 01 Create profile in database under a user under express_5
 const createProfileIntoDB = async (payload: any) => {
   const { user_id, bio, address, phone, gender } = payload;
   const user = await pool.query(

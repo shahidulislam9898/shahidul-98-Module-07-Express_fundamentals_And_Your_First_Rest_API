@@ -3,7 +3,7 @@ import { pool } from "../../db";
 //* 01 Create profile database using neon db under express_5
 const createProfileIntoDB = async (payload: any) => {
   const { user_id, bio, address, phone, gender } = payload;
-
+  //* checking
   const user = await pool.query(
     `
       SELECT * FROM users WHERE id = $1     
@@ -14,6 +14,7 @@ const createProfileIntoDB = async (payload: any) => {
   if (user.rowCount === 0) {
     throw new Error("User not exist in the database!!!");
   }
+
   //* creating profile under
   const result = await pool.query(
     ` 
